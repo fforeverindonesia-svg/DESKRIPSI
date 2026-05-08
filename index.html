@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Westlife Anniversary World Tour 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050505;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(255,120,0,.2), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255,200,0,.15), transparent 30%),
+      radial-gradient(circle at center, rgba(255,80,0,.1), transparent 40%);
+      z-index:-2;
+    }
+
+    .stars{
+      position:fixed;
+      width:100%;
+      height:100%;
+      z-index:-1;
+      background-image:
+      radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+      radial-gradient(2px 2px at 40px 70px,#ff9900,transparent),
+      radial-gradient(1px 1px at 90px 40px,#fff,transparent),
+      radial-gradient(1px 1px at 130px 80px,#ffb347,transparent),
+      radial-gradient(2px 2px at 160px 30px,#fff,transparent);
+      background-repeat:repeat;
+      background-size:200px 120px;
+      animation:moveStars 80s linear infinite;
+      opacity:.4;
+    }
+
+    @keyframes moveStars{
+      from{transform:translateY(0)}
+      to{transform:translateY(-1000px)}
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      padding:40px;
+    }
+
+    .hero{
+      position:relative;
+      z-index:2;
+      animation:fadeIn 2s ease;
+    }
+
+    .top-text{
+      letter-spacing:8px;
+      font-size:18px;
+      color:#ffc266;
+      margin-bottom:20px;
+    }
+
+    .title{
+      font-family:'Cinzel',serif;
+      font-size:90px;
+      font-weight:900;
+      background:linear-gradient(to bottom,#ffd699,#ff8800,#fff0c9);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 30px rgba(255,136,0,.6);
+      animation:glow 3s infinite alternate;
+    }
+
+    .subtitle{
+      font-family:'Cinzel',serif;
+      font-size:38px;
+      margin-top:10px;
+      color:#ffe1a8;
+      letter-spacing:4px;
+    }
+
+    .big25{
+      font-size:200px;
+      font-weight:900;
+      background:linear-gradient(to bottom,#fff,#ff9900,#ff6600);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      line-height:1;
+      animation:pulse 3s infinite;
+      text-shadow:0 0 40px rgba(255,120,0,.8);
+    }
+
+    .event-box{
+      margin-top:30px;
+      padding:25px;
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.05);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      box-shadow:0 0 30px rgba(255,136,0,.25);
+    }
+
+    .event-box h2{
+      font-size:40px;
+      margin-bottom:10px;
+      color:#ffb347;
+    }
+
+    .event-box p{
+      font-size:20px;
+      line-height:1.8;
+    }
+
+    .btn-group{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+      text-decoration:none;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn-primary{
+      background:linear-gradient(45deg,#ff6600,#ffcc00);
+      color:black;
+      box-shadow:0 0 25px rgba(255,140,0,.6);
+    }
+
+    .btn-secondary{
+      background:transparent;
+      border:2px solid #ff9900;
+      color:#ffcc80;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 0 40px rgba(255,153,0,.8);
+    }
+
+    section{
+      padding:100px 10%;
+      position:relative;
+    }
+
+    .section-title{
+      text-align:center;
+      font-family:'Cinzel',serif;
+      font-size:55px;
+      margin-bottom:60px;
+      color:#ffcc80;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:'';
+      width:140px;
+      height:4px;
+      background:linear-gradient(to right,#ff6600,#ffcc00);
+      display:block;
+      margin:20px auto;
+      border-radius:10px;
+    }
+
+    .glass{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:40px;
+      box-shadow:0 0 30px rgba(255,136,0,.12);
+      transition:.5s;
+    }
+
+    .glass:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 50px rgba(255,153,0,.35);
+    }
+
+    .description{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .card h3{
+      font-size:28px;
+      color:#ffb347;
+      margin-bottom:20px;
+    }
+
+    .card p,
+    .card li{
+      line-height:1.9;
+      color:#f1f1f1;
+      font-size:17px;
+    }
+
+    ul{
+      padding-left:20px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:25px;
+    }
+
+    .timeline-item{
+      padding:25px;
+      border-left:4px solid #ff9900;
+      background:rgba(255,255,255,.04);
+      border-radius:15px;
+      transition:.4s;
+    }
+
+    .timeline-item:hover{
+      transform:translateX(10px);
+      background:rgba(255,153,0,.08);
+    }
+
+    .timeline-item h4{
+      color:#ffb347;
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .countdown{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .count-box{
+      width:150px;
+      height:150px;
+      border-radius:25px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:0 0 30px rgba(255,153,0,.2);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .count-box span{
+      font-size:50px;
+      font-weight:900;
+      color:#ffcc66;
+    }
+
+    .count-box p{
+      margin-top:10px;
+      letter-spacing:2px;
+    }
+
+    .ticket-box{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .ticket{
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      background:linear-gradient(145deg,rgba(255,120,0,.15),rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.1);
+      transition:.5s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .ticket::before{
+      content:'';
+      position:absolute;
+      width:200%;
+      height:200%;
+      background:linear-gradient(45deg,transparent,rgba(255,255,255,.2),transparent);
+      top:-100%;
+      left:-100%;
+      transform:rotate(25deg);
+      transition:1s;
+    }
+
+    .ticket:hover::before{
+      top:100%;
+      left:100%;
+    }
+
+    .ticket:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 50px rgba(255,153,0,.5);
+    }
+
+    .ticket h3{
+      font-size:30px;
+      color:#ffcc80;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:50px;
+      font-weight:900;
+      margin:20px 0;
+      color:#ff9900;
+    }
+
+    footer{
+      padding:60px 20px;
+      text-align:center;
+      background:rgba(0,0,0,.7);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    footer h2{
+      font-size:40px;
+      color:#ffcc80;
+      margin-bottom:20px;
+    }
+
+    footer p{
+      color:#ccc;
+      line-height:1.8;
+    }
+
+    .music-bars{
+      display:flex;
+      justify-content:center;
+      gap:5px;
+      margin-top:20px;
+    }
+
+    .music-bars span{
+      width:8px;
+      height:30px;
+      background:#ff9900;
+      border-radius:10px;
+      animation:music 1s infinite ease-in-out;
+    }
+
+    .music-bars span:nth-child(2){animation-delay:.2s}
+    .music-bars span:nth-child(3){animation-delay:.4s}
+    .music-bars span:nth-child(4){animation-delay:.6s}
+    .music-bars span:nth-child(5){animation-delay:.8s}
+
+    @keyframes music{
+      0%,100%{height:20px}
+      50%{height:60px}
+    }
+
+    @keyframes glow{
+      from{filter:drop-shadow(0 0 10px orange)}
+      to{filter:drop-shadow(0 0 40px gold)}
+    }
+
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.05)}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    @media(max-width:768px){
+      .title{font-size:55px}
+      .big25{font-size:120px}
+      .subtitle{font-size:24px}
+      .section-title{font-size:38px}
+      .event-box p{font-size:17px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header>
+  <div class="hero">
+    <div class="top-text">25 YEARS OF HITS</div>
+    <div class="big25">25</div>
+    <h1 class="title">WESTLIFE</h1>
+    <div class="subtitle">THE ANNIVERSARY WORLD TOUR</div>
+
+    <div class="event-box">
+      <h2>23 JANUARY 2027</h2>
+      <p>
+        SABTU • GELORA BUNG KARNO MAIN STADIUM<br>
+        Jakarta, Indonesia
+      </p>
+    </div>
+
+    <div class="btn-group">
+      <a href="#deskripsi" class="btn btn-primary">Lihat Detail</a>
+      <a href="#ticket" class="btn btn-secondary">Pesan Tiket</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2 class="section-title">COUNTDOWN MENUJU KONSER</h2>
+
+  <div class="countdown">
+    <div class="count-box">
+      <span id="days">0</span>
+      <p>HARI</p>
+    </div>
+
+    <div class="count-box">
+      <span id="hours">0</span>
+      <p>JAM</p>
+    </div>
+
+    <div class="count-box">
+      <span id="minutes">0</span>
+      <p>MENIT</p>
+    </div>
+
+    <div class="count-box">
+      <span id="seconds">0</span>
+      <p>DETIK</p>
+    </div>
+  </div>
+</section>
+
+<section id="deskripsi">
+  <h2 class="section-title">DESKRIPSI ACARA</h2>
+
+  <div class="description">
+
+    <div class="glass card">
+      <h3>Tentang Konser</h3>
+      <p>
+        Rayakan 25 tahun perjalanan musik legendaris bersama WESTLIFE dalam konser spektakuler penuh nostalgia, visual mewah, tata cahaya futuristik, dan pengalaman musik internasional kelas dunia.
+      </p>
+    </div>
+
+    <div class="glass card">
+      <h3>Pengalaman Eksklusif</h3>
+      <p>
+        Nikmati penampilan live lagu-lagu hits sepanjang masa dengan panggung megah, sound system premium, giant LED cinematic, dan atmosfer konser terbaik yang pernah ada.
+      </p>
+    </div>
+
+    <div class="glass card">
+      <h3>Venue</h3>
+      <p>
+        Konser akan berlangsung di Gelora Bung Karno Main Stadium, Jakarta dengan kapasitas besar dan fasilitas modern demi kenyamanan seluruh pengunjung.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">PERSYARATAN</h2>
+
+  <div class="glass">
+    <ul>
+      <li>Pengunjung wajib memiliki tiket resmi.</li>
+      <li>Tiket hanya berlaku untuk 1 orang.</li>
+      <li>Wajib membawa identitas diri yang sah.</li>
+      <li>Wajib mengikuti pemeriksaan keamanan.</li>
+      <li>Dilarang membawa senjata tajam, narkotika, dan barang berbahaya.</li>
+      <li>Pengunjung wajib menjaga ketertiban selama acara berlangsung.</li>
+      <li>Anak-anak wajib dalam pengawasan orang tua/wali.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">KETENTUAN</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h4>1. Tiket Tidak Dapat Refund</h4>
+      <p>Tiket yang sudah dibeli tidak dapat dikembalikan atau ditukar.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>2. Kehilangan Barang</h4>
+      <p>Panitia tidak bertanggung jawab atas kehilangan barang pribadi.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>3. Perubahan Jadwal</h4>
+      <p>Jadwal dan susunan acara dapat berubah sewaktu-waktu.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>4. Pelanggaran Aturan</h4>
+      <p>Pengunjung yang melanggar aturan dapat dikeluarkan tanpa refund.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h4>5. Dokumentasi</h4>
+      <p>Foto dan video selama acara dapat digunakan untuk kebutuhan promosi penyelenggara.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="ticket">
+  <h2 class="section-title">PILIH TIKET</h2>
+
+  <div class="ticket-box">
+
+    <div class="ticket">
+      <h3>FESTIVAL</h3>
+      <div class="price">Rp 750K</div>
+      <p>Akses area festival reguler.</p>
+      <br>
+      <button class="btn btn-primary">Pesan Sekarang</button>
+    </div>
+
+    <div class="ticket">
+      <h3>VIP</h3>
+      <div class="price">Rp 2JT</div>
+      <p>Area dekat panggung + akses prioritas.</p>
+      <br>
+      <button class="btn btn-primary">Pesan Sekarang</button>
+    </div>
+
+    <div class="ticket">
+      <h3>VVIP</h3>
+      <div class="price">Rp 5JT</div>
+      <p>Exclusive lounge + merchandise premium.</p>
+      <br>
+      <button class="btn btn-primary">Pesan Sekarang</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h2>WESTLIFE WORLD TOUR 2027</h2>
+
+  <p>
+    Official Event Experience • 25 Years Of Hits<br>
+    Saturday, 23 January 2027<br>
+    Gelora Bung Karno Main Stadium
+  </p>
+
+  <div class="music-bars">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</footer>
+
+<script>
+  const targetDate = new Date('January 23, 2027 00:00:00').getTime();
+
+  const countdown = () => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('days').innerHTML = days;
+    document.getElementById('hours').innerHTML = hours;
+    document.getElementById('minutes').innerHTML = minutes;
+    document.getElementById('seconds').innerHTML = seconds;
+  };
+
+  setInterval(countdown,1000);
+
+  window.addEventListener('scroll',()=>{
+    document.querySelectorAll('.glass,.ticket,.timeline-item').forEach(el=>{
+      const top = el.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100){
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      }
+    });
+  });
+
+  document.querySelectorAll('.glass,.ticket,.timeline-item').forEach(el=>{
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(50px)';
+    el.style.transition = '.8s';
+  });
+</script>
+
+</body>
+</html>
